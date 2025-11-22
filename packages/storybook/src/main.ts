@@ -1,7 +1,9 @@
-import { join } from 'node:path'
+import type { StorybookConfig } from './types'
 
 export default {
-  stories: [ '../**/*.stories.@(js|jsx|mjs|ts|tsx)' ],
+  stories: [ 
+    '../**/*.stories.@(js|jsx|mjs|ts|tsx)' 
+  ],
   addons: [
     '@storybook/addon-links',
     '@storybook/addon-a11y',
@@ -14,11 +16,8 @@ export default {
   core: {
     builder: {
       name: '@storybook/builder-vite',
-      options: {
-        viteConfigPath: 
-          join(__dirname, '../vite.config.ts')
-      }
+      options: {}
     }
   },
   staticDirs: ['../public']
-} as import('./types').StorybookConfig
+} satisfies StorybookConfig

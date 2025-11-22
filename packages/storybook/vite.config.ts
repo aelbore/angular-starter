@@ -10,7 +10,7 @@ export default mergeConfig(
   defineConfig({
     optimizeDeps: {
       include: [
-        '@storybook/angular/dist/client/index.js',
+        '@storybook/angular/client',
         '@angular/compiler',
         '@angular/platform-browser',
         '@angular/platform-browser/animations',
