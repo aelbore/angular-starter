@@ -1,1 +1,5 @@
 export * from './ts-plugin/index'
+export * from './filter'
+export * from './plugins'
+export * from './alias-plugin'
+export * from './config'

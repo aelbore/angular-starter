@@ -1,0 +1,5 @@
+{
+  "extends": [
+    "./packages/tests/tsconfig.spec.json"
+  ]
+}

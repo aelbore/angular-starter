@@ -21,18 +21,22 @@
     "useDefineForClassFields": false,
     "resolveJsonModule": true,
     "allowJs": true,
+    "typeRoots": [
+      "./env/types",
+      "vitest"
+    ],
     "lib": [
       "ES2022",
       "dom"
-    ],
-    "types": [
-      "vitest/globals", 
-      "node"
     ]
   },
   "angularCompilerOptions": {
     "strictTemplates": true,
     "preserveWhitespaces": true,
     "disableTypeScriptVersionCheck": true
-  }
+  },
+  "include": [
+    "./types/env.d.ts",
+    "../node_modules/vitest/globals.d.ts"
+  ]
 }

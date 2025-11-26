@@ -1,12 +1,10 @@
 import { defineConfig, mergeConfig } from 'vite'
+import { ProxyServer, createProxyConfig } from '../tools/src'
 
-import { ViteInlineElementPlugin as VitePlugin } from '../tools/src/ts-plugin'
-
-import { Angular, createFilter, SwcPlugin, Watcher } from './tools'
-import { getParentDir, viteResolvePaths, defaultConfig } from 'toolsetx'
+import sharedConfig from '../tools/vite.config'
 
 export default mergeConfig(
-  defaultConfig, 
+  sharedConfig, 
   defineConfig({
     optimizeDeps: {
       include: [
@@ -18,28 +16,15 @@ export default mergeConfig(
         'zone.js'
       ]
     },
-    resolve: {
-      alias: viteResolvePaths({
-        rootDir: getParentDir('packages/storybook')
-      })
-    },
     plugins: [
-      Watcher(),
-      Angular(createFilter()),
-      VitePlugin({
-        element: {
-          createFilter,
-          superClass: 'CustomElement'
-        },
-        css: {
-          createFilter,
-          importPackage: '@lithium/elements/core'
-        }
-      }),
-      SwcPlugin()
+      ProxyServer({
+        '/service': createProxyConfig() 
+      })
     ],
     define: {
-      STORYBOOK_ANGULAR_OPTIONS: JSON.stringify({ experimentalZoneless: false }) 
+      STORYBOOK_ANGULAR_OPTIONS: JSON.stringify({ 
+        experimentalZoneless: false 
+      }) 
     }
   })
 )

@@ -3,7 +3,7 @@ import '@lithium/elements/checkbox'
 import type { Checkbox, CheckboxGroup } from '@lithium/elements/types'
 
 import { html } from 'lit-html'
-import { fixture, fixtureCleanUp } from '../utils'
+import { fixture, fixtureCleanUp } from '../selector'
 
 describe('Checkbox', () => {
   

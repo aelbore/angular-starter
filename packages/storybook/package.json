@@ -5,7 +5,7 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "storybook": "storybook dev -p 8080 -c ./src --no-open"
+    "storybook": "node --watch server/index.ts & storybook dev -p 8080 -c ./src --no-open"
   },
   "keywords": [
     "storybook",
@@ -15,11 +15,13 @@
   "author": "Arjay Elbore <aelbore.sg@gmail.com>",
   "license": "MIT",
   "dependencies": {
-    "@storybook/addon-links": "10.0.8",
-    "@storybook/addon-a11y": "10.0.8",
-    "@storybook/addon-docs": "10.0.8",
-    "@storybook/angular": "10.0.8",
-    "@storybook/builder-vite": "10.0.8",
-    "storybook": "10.0.8"
+    "@storybook/addon-a11y": "10.0.7",
+    "@storybook/addon-docs": "10.0.7",
+    "@storybook/addon-links": "10.0.7",
+    "@storybook/angular": "10.0.7",
+    "@storybook/builder-vite": "10.0.7",
+    "@types/polka": "^0.5.1",
+    "polka": "0.5.2",
+    "storybook": "10.0.7"
   }
 }

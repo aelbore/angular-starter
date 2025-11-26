@@ -3,6 +3,9 @@
     "@lithium/tsconfig/tsconfig.json",
     "@lithium/tsconfig/tsconfig.paths.json"
   ],
+  "compilerOptions": {
+    "types": []
+  },
   "include": [ 
     "../**/*.ts",
     "../../src/app/**/*.ts"

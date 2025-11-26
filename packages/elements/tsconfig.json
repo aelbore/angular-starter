@@ -2,5 +2,8 @@
   "extends": [
     "@lithium/tsconfig/tsconfig.json",
     "@lithium/tsconfig/tsconfig.paths.json"
-  ]
+  ],
+  "compilerOptions": {
+    "types": []
+  }
 }

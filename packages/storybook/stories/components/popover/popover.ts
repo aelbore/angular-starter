@@ -1,6 +1,6 @@
 import '@lithium/elements/button'
 
-import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, input, OnDestroy, OnInit, signal, TemplateRef, viewChild } from '@angular/core'
+import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, input, OnDestroy, signal } from '@angular/core'
 import { PopoverRef } from '@lithium/components/popover/ref/popover-ref'
 import { waitForElementVisible } from '@lithium/components/popover/utils/viewport'
 import { PopoverContent } from '@lithium/components/popover/content/popover-content'
@@ -12,9 +12,7 @@ import { ArrowPosition } from '@lithium/elements/types'
   standalone: true,
   template: `
     <div>
-      @if (isVisible()) {
-        <button id="triggerButton">Click me to toggle Popover</button>
-      }
+      <button id="triggerButton">Click me to toggle Popover</button>
     </div>
   `,
   styles: `
@@ -26,7 +24,7 @@ import { ArrowPosition } from '@lithium/elements/types'
   `,
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class PopoverStory implements OnDestroy, OnInit {
+export class PopoverStory implements OnDestroy {
   #popoverRef = inject(PopoverRef)
   #elementRef = inject(ElementRef)
 
@@ -66,22 +64,7 @@ export class PopoverStory implements OnDestroy, OnInit {
 
   })
 
-  ngOnInit(): void {
-    setTimeout(() => {
-      this.isVisible.set(true)
-    }, 3000)
-  }
-
   ngOnDestroy(): void {
     this.#effect.destroy()
   }
-
-  onClose() { 
-
-  }
-
-  onOpen() { 
-
-  }
-
 }

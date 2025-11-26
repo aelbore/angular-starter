@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/angular'
-import type { Args } from '@storybook/types'
 
 import { moduleMetadata, argsToTemplate } from '@storybook/angular'
 
@@ -20,7 +19,7 @@ export type ComponentMeta = {
   styles?: string[]
 }
 
-export type Renderer<T> = (args: T) => ({ props?: Args } & ComponentMeta)
+export type Renderer<T> = (args: T) => ({ props?: unknown } & ComponentMeta)
 
 export type Options<T> = {
   render?: Renderer<T>
@@ -29,7 +28,7 @@ export type Options<T> = {
   moduleMetadataOptions?: Partial<NgModuleMetadata>
 }
 
-export function defineDefaultArgs<T = Args>(options?: Options<T>) {
+export function defineDefaultArgs<T = unknown>(options?: Options<T>) {
   const { defaultTheme = 'dark', render, metaArgs = {} } = options ?? {}
   return {
     ...options?.moduleMetadataOptions 

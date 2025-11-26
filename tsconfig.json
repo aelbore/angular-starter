@@ -3,8 +3,13 @@
     "@lithium/tsconfig/tsconfig.json",
     "@lithium/tsconfig/tsconfig.paths.json"
   ],
+  "compilerOptions": {
+    "types": []
+  },
   "include": [ 
-    "./**/*.ts", 
-    "packages/storybook/src/middleware.js" 
+    "./**/*.ts",
+    "vitest.config.mts",
+    "tsconfig.spec.json",
+    "./node_modules/vitest/globals.d.ts"
   ]
 }
